@@ -1,0 +1,45 @@
+name: Compiler l'APK - Centre Salman Al Farissy
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Préparer Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
+
+      - name: Compiler l'APK Debug
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Compiler l'APK Release (non signé)
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Publier l'APK Debug
+        uses: actions/upload-artifact@v4
+        with:
+          name: CentreSalmanAlFarissy-debug
+          path: app/build/outputs/apk/debug/*.apk
+
+      - name: Publier l'APK Release
+        uses: actions/upload-artifact@v4
+        with:
+          name: CentreSalmanAlFarissy-release-unsigned
+          path: app/build/outputs/apk/release/*.apk
