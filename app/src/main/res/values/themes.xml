@@ -1,0 +1,6 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.SalmanAlFarissy" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#145C46</item>
+        <item name="android:windowBackground">#FBF7EC</item>
+    </style>
+</resources>
